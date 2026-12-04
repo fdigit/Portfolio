@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ThemeProvider from "@/components/ThemeProvider";
 import SkipLink from "@/components/SkipLink";
+import ScrollProgress from "@/components/ScrollProgress";
 import { Toaster } from "@/components/Toaster";
 import { createMetadata, createStructuredData } from "@/lib/metadata";
 
@@ -67,6 +68,7 @@ export default function RootLayout({
                 />
                 <ThemeProvider key="theme-provider">
                     <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+                        <ScrollProgress />
                         <SkipLink />
                         <Navbar />
                         <div id="main-content" className="flex-1 flex flex-col">

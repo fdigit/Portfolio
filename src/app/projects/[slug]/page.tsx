@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Globe, Smartphone } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import ProjectHeroImage from "@/components/ProjectHeroImage";
+import Reveal from "@/components/Reveal";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
 import {
     getProjectCategoryLabel,
@@ -94,14 +95,17 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                 <div className="flex flex-col items-start gap-6">
                     <Link
                         href="/projects"
-                        className="inline-flex items-center gap-1.5 type-label-lg text-on-surface-variant hover:text-primary transition-colors duration-120 ease-out"
+                        className="group inline-flex items-center gap-1.5 type-label-lg text-on-surface-variant hover:text-cta transition-colors duration-150"
                     >
-                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                        <ArrowLeft
+                            className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1"
+                            aria-hidden="true"
+                        />
                         <span>Back to projects</span>
                     </Link>
 
                     <div className="flex flex-col items-start gap-4 max-w-4xl">
-                        <span className="type-label-md text-secondary">
+                        <span className="type-label-md text-cta">
                             CASE STUDY &middot; {categoryLabel}
                         </span>
                         <h1 className="type-display-lg text-on-surface text-balance">
@@ -112,18 +116,21 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                         </p>
                     </div>
 
-                    {/* Primary & Secondary Action Pills */}
+                    {/* Primary Orange & Secondary Action Pills */}
                     <div className="flex flex-wrap items-center gap-3">
                         {project.url && (
                             <a
                                 href={project.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container dark:hover:text-white transition-colors duration-120 ease-out type-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                                className="btn-cta group px-6 py-3.5 type-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                             >
                                 <Globe className="w-4 h-4" aria-hidden="true" />
                                 <span>Open live app</span>
-                                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                                <ArrowUpRight
+                                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    aria-hidden="true"
+                                />
                             </a>
                         )}
 
@@ -132,11 +139,14 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                                 href={project.androidUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-120 ease-out type-label-lg"
+                                className="btn-secondary group px-6 py-3.5 type-label-lg"
                             >
                                 <Smartphone className="w-4 h-4" aria-hidden="true" />
                                 <span>Android app</span>
-                                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                                <ArrowUpRight
+                                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    aria-hidden="true"
+                                />
                             </a>
                         )}
 
@@ -145,11 +155,14 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                                 href={project.iosUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-120 ease-out type-label-lg"
+                                className="btn-secondary group px-6 py-3.5 type-label-lg"
                             >
                                 <Smartphone className="w-4 h-4" aria-hidden="true" />
                                 <span>iOS app</span>
-                                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                                <ArrowUpRight
+                                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    aria-hidden="true"
+                                />
                             </a>
                         )}
 
@@ -158,17 +171,20 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                                 href={project.githubUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-120 ease-out type-label-lg"
+                                className="btn-secondary group px-6 py-3.5 type-label-lg"
                             >
                                 <Github className="w-4 h-4" aria-hidden="true" />
                                 <span>View code</span>
-                                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                                <ArrowUpRight
+                                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    aria-hidden="true"
+                                />
                             </a>
                         )}
 
                         <Link
                             href="/contact"
-                            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-120 ease-out type-label-lg"
+                            className="btn-secondary px-6 py-3.5 type-label-lg"
                         >
                             <span>Discuss a similar build</span>
                         </Link>
@@ -205,10 +221,13 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                                     href={project.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="type-title-md text-primary hover:underline inline-flex items-center gap-1 truncate"
+                                    className="group type-title-md text-cta hover:underline inline-flex items-center gap-1 truncate"
                                 >
                                     <span className="truncate">{displayHost}</span>
-                                    <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                    <ArrowUpRight
+                                        className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        aria-hidden="true"
+                                    />
                                 </a>
                             ) : (
                                 <span className="type-title-md text-on-surface">{deliverable}</span>
@@ -227,10 +246,13 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                                     href={project.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 type-label-md text-primary hover:underline"
+                                    className="group inline-flex items-center gap-1 type-label-md text-cta hover:underline"
                                 >
                                     <span>{displayHost}</span>
-                                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                    <ArrowUpRight
+                                        className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        aria-hidden="true"
+                                    />
                                 </a>
                             </div>
                         )}
@@ -240,7 +262,7 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Open ${project.title} live app`}
-                                className="relative h-64 sm:h-80 md:h-[28rem] overflow-hidden rounded-md bg-surface-container-low block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                className="relative h-64 sm:h-80 md:h-[28rem] overflow-hidden rounded-md bg-surface-container-low block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
                             >
                                 <ProjectHeroImage
                                     src={project.image}
@@ -267,7 +289,7 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                         <div className="lg:col-span-4 flex flex-col items-start gap-4 lg:sticky lg:top-24">
                             <div className="flex flex-col gap-2">
-                                <span className="type-label-md text-primary">PROJECT BREAKDOWN</span>
+                                <span className="type-label-md text-cta">PROJECT BREAKDOWN</span>
                                 <h2 className="type-headline-lg text-on-surface text-balance">
                                     Problem, architecture, and delivery
                                 </h2>
@@ -287,11 +309,14 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                                         href={project.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container dark:hover:text-white transition-colors duration-120 ease-out type-label-lg"
+                                        className="btn-cta group px-5 py-2.5 type-label-lg"
                                     >
                                         <Globe className="w-4 h-4" aria-hidden="true" />
                                         <span>Open live app</span>
-                                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                                        <ArrowUpRight
+                                            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                            aria-hidden="true"
+                                        />
                                     </a>
                                     {displayHost && (
                                         <span className="type-label-sm text-on-surface-variant text-center truncate">
@@ -302,60 +327,67 @@ export default async function ProjectDetailsPage({ params }: ProjectPageProps) {
                             )}
                         </div>
 
-                        <div className="lg:col-span-8 editorial-prose">
+                        <Reveal className="lg:col-span-8 editorial-prose">
                             <MDXRemote source={project.content} />
-                        </div>
+                        </Reveal>
                     </div>
                 </section>
             )}
 
             {/* Engineering & Stack Strip */}
             <section className="max-w-7xl mx-auto px-4 md:px-12 py-14 md:py-20 border-t border-outline-variant">
-                <div className="bg-surface-container-low border border-outline-variant rounded-xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center">
-                    <div className="lg:col-span-5 flex flex-col gap-2">
-                        <span className="type-label-md text-primary">ENGINEERING</span>
-                        <h2 className="type-headline-lg text-on-surface text-balance">
-                            Technologies &amp; domains
-                        </h2>
-                        <p className="type-body-md text-on-surface-variant text-pretty">
-                            Built with maintainable TypeScript boundaries, fast loads, and responsive UI tailored to
-                            real-world users.
-                        </p>
-                    </div>
+                <Reveal>
+                    <div className="bg-surface-container-low border border-outline-variant rounded-xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center">
+                        <div className="lg:col-span-5 flex flex-col gap-2">
+                            <span className="type-label-md text-cta">ENGINEERING</span>
+                            <h2 className="type-headline-lg text-on-surface text-balance">
+                                Technologies &amp; domains
+                            </h2>
+                            <p className="type-body-md text-on-surface-variant text-pretty">
+                                Built with maintainable TypeScript boundaries, fast loads, and responsive UI tailored to
+                                real-world users.
+                            </p>
+                        </div>
 
-                    <div className="lg:col-span-7 flex flex-wrap gap-2">
-                        {project.tags.map((tag) => (
-                            <span
-                                key={tag}
-                                className="inline-flex items-center px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant type-label-md"
-                            >
-                                {tag}
-                            </span>
-                        ))}
+                        <div className="lg:col-span-7 flex flex-wrap gap-2">
+                            {project.tags.map((tag) => (
+                                <span
+                                    key={tag}
+                                    className="inline-flex items-center px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant type-label-md"
+                                >
+                                    {tag}
+                                </span>
+                            ))}
+                        </div>
                     </div>
-                </div>
+                </Reveal>
             </section>
 
             {/* Next Case Study Card */}
             {nextProject && (
                 <section className="max-w-7xl mx-auto px-4 md:px-12 pb-16 md:pb-20">
-                    <Link
-                        href={`/projects/${nextProject.slug}`}
-                        className="editorial-card editorial-card-interactive p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                        <div className="flex flex-col gap-1 max-w-2xl">
-                            <span className="type-label-md text-secondary">NEXT CASE STUDY</span>
-                            <h2 className="type-headline-lg text-on-surface">{nextProject.title}</h2>
-                            <p className="type-body-md text-on-surface-variant text-pretty">
-                                {nextProject.description}
-                            </p>
-                        </div>
+                    <Reveal>
+                        <Link
+                            href={`/projects/${nextProject.slug}`}
+                            className="group editorial-card editorial-card-interactive p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+                        >
+                            <div className="flex flex-col gap-1 max-w-2xl">
+                                <span className="type-label-md text-cta">NEXT CASE STUDY</span>
+                                <h2 className="type-headline-lg text-on-surface">{nextProject.title}</h2>
+                                <p className="type-body-md text-on-surface-variant text-pretty">
+                                    {nextProject.description}
+                                </p>
+                            </div>
 
-                        <span className="inline-flex items-center gap-1.5 type-label-lg text-primary shrink-0">
-                            <span>Read next</span>
-                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                        </span>
-                    </Link>
+                            <span className="inline-flex items-center gap-1.5 type-label-lg text-cta shrink-0">
+                                <span>Read next</span>
+                                <ArrowRight
+                                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                                    aria-hidden="true"
+                                />
+                            </span>
+                        </Link>
+                    </Reveal>
                 </section>
             )}
         </main>

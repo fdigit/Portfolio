@@ -26,13 +26,16 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     {/* Left Column: Intro & Direct Info */}
                     <div className="lg:col-span-5 flex flex-col items-start gap-6">
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary border border-outline-variant">
-                            <span className="w-2 h-2 rounded-full bg-secondary-container" aria-hidden="true" />
+                        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant">
+                            <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-available opacity-60" />
+                                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-status-available" />
+                            </span>
                             <span className="type-label-md">Available for new projects</span>
                         </div>
 
-                        <h1 className="type-headline-lg md:text-[48px] md:leading-[54px] md:tracking-[-1px] font-display text-on-surface text-balance">
-                            Let&rsquo;s build together.
+                        <h1 className="type-display-md text-on-surface text-balance">
+                            Let&rsquo;s build <em className="italic text-cta font-normal">together</em>.
                         </h1>
 
                         <p className="type-body-lg text-on-surface-variant text-pretty max-w-prose">
@@ -47,7 +50,7 @@ export default function ContactPage() {
                                     <span className="type-label-md text-on-surface-variant">DIRECT EMAIL</span>
                                     <a
                                         href={`mailto:${SITE_CONFIG.email}`}
-                                        className="type-title-md text-primary hover:underline truncate"
+                                        className="type-title-md text-cta hover:underline truncate"
                                     >
                                         {SITE_CONFIG.email}
                                     </a>
@@ -55,10 +58,10 @@ export default function ContactPage() {
                                 <button
                                     type="button"
                                     onClick={handleCopyEmail}
-                                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-120 ease-out type-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-cta transition-colors duration-150 ease-out type-label-md shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
                                 >
                                     {copied ? (
-                                        <Check className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                                        <Check className="w-3.5 h-3.5 text-status-available" aria-hidden="true" />
                                     ) : (
                                         <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                                     )}
@@ -82,7 +85,7 @@ export default function ContactPage() {
                                     <span className="type-label-md text-on-surface-variant">PHONE / WHATSAPP</span>
                                     <a
                                         href={`tel:${SITE_CONFIG.phone}`}
-                                        className="type-body-md text-on-surface hover:text-primary transition-colors inline-flex items-center gap-1.5 tabular-nums"
+                                        className="type-body-md text-on-surface hover:text-cta transition-colors inline-flex items-center gap-1.5 tabular-nums"
                                     >
                                         <Phone className="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true" />
                                         <span>{SITE_CONFIG.phone}</span>

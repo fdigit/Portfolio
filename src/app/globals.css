@@ -10,16 +10,24 @@
   --font-work-sans: "Work Sans", system-ui, -apple-system, sans-serif;
   --font-space-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Swiss Studio Editorial — Light Palette (Default) */
-  --color-primary: #0037B0;
+  /* Swiss Studio Editorial — Warm Gallery Light Palette (Zero Gradients) */
+  --color-cta: #EA580C;
+  --color-cta-hover: #C2410C;
+  --color-on-cta: #FFFFFF;
+  --color-cta-soft: #FFF1E8;
+  --color-cta-border: #FDBA74;
+
+  --color-primary: #1240AB;
   --color-on-primary: #FFFFFF;
   --color-primary-container: #1D4ED8;
-  --color-on-primary-container: #CAD3FF;
+  --color-on-primary-container: #DBEAFE;
 
-  --color-secondary: #904D00;
+  --color-secondary: #9A4A00;
   --color-on-secondary: #FFFFFF;
-  --color-secondary-container: #FE932C;
-  --color-on-secondary-container: #663500;
+  --color-secondary-container: #EA580C;
+  --color-on-secondary-container: #7C2D12;
+
+  --color-status-available: #16A34A;
 
   --color-tertiary: #7F2500;
   --color-on-tertiary: #FFFFFF;
@@ -31,41 +39,51 @@
   --color-error-container: #FFDAD6;
   --color-on-error-container: #93000A;
 
-  --color-background: #FAF8FF;
-  --color-on-background: #1A1B23;
-  --color-surface: #FAF8FF;
-  --color-surface-dim: #D9D9E5;
-  --color-surface-bright: #FAF8FF;
+  --color-background: #FAF9F6;
+  --color-on-background: #16181F;
+  --color-surface: #FAF9F6;
+  --color-surface-dim: #ECE9E2;
+  --color-surface-bright: #FAF9F6;
   --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #F3F2FE;
-  --color-surface-container: #EDEDF9;
-  --color-surface-container-high: #E8E7F3;
-  --color-surface-container-highest: #E2E1ED;
-  --color-on-surface: #1A1B23;
-  --color-surface-variant: #E0E1F4;
-  --color-on-surface-variant: #434655;
-  --color-outline: #747686;
-  --color-outline-variant: #C4C5D7;
-  --color-inverse-surface: #2E3039;
-  --color-inverse-on-surface: #F0F0FB;
-  --color-inverse-primary: #B7C4FF;
+  --color-surface-container-low: #F2F0EB;
+  --color-surface-container: #EAE7E0;
+  --color-surface-container-high: #E2DFD7;
+  --color-surface-container-highest: #D9D5CC;
+  --color-on-surface: #16181F;
+  --color-surface-variant: #E6E3DC;
+  --color-on-surface-variant: #4A4D5A;
+  --color-outline: #7A7D8B;
+  --color-outline-variant: #DDD9D0;
+  --color-inverse-surface: #1E2029;
+  --color-inverse-on-surface: #F7F6F2;
+  --color-inverse-primary: #93B4FF;
 
-  /* Shadow */
-  --shadow-card: 0 1px 2px rgba(26, 27, 35, 0.04), 0 4px 12px rgba(0, 55, 176, 0.04);
-  --shadow-card-hover: 0 8px 24px rgba(0, 55, 176, 0.08), 0 2px 6px rgba(26, 27, 35, 0.04);
+  /* Crisp Architectural Shadows (Solid-tinted, no glowing neon) */
+  --shadow-card: 0 1px 2px rgba(22, 24, 31, 0.04), 0 4px 14px rgba(22, 24, 31, 0.03);
+  --shadow-card-hover: 0 10px 28px rgba(22, 24, 31, 0.08), 0 2px 6px rgba(22, 24, 31, 0.04);
+  --shadow-cta: 0 2px 6px rgba(234, 88, 12, 0.22);
+  --shadow-cta-hover: 0 6px 16px rgba(234, 88, 12, 0.28);
 }
 
 .dark {
-  /* Swiss Studio Editorial — Dark Palette */
-  --color-primary: #B7C4FF;
-  --color-on-primary: #002682;
-  --color-primary-container: #1D4ED8;
-  --color-on-primary-container: #CAD3FF;
+  /* Swiss Studio Editorial — Obsidian Ink Dark Palette (Zero Gradients) */
+  --color-cta: #F97316;
+  --color-cta-hover: #EA580C;
+  --color-on-cta: #FFFFFF;
+  --color-cta-soft: #2A1910;
+  --color-cta-border: #7C2D12;
 
-  --color-secondary: #FFB77D;
-  --color-on-secondary: #4D2600;
-  --color-secondary-container: #D97707;
-  --color-on-secondary-container: #3C1C00;
+  --color-primary: #93B4FF;
+  --color-on-primary: #0B1F54;
+  --color-primary-container: #1D4ED8;
+  --color-on-primary-container: #DBEAFE;
+
+  --color-secondary: #FDBA74;
+  --color-on-secondary: #431407;
+  --color-secondary-container: #EA580C;
+  --color-on-secondary-container: #431407;
+
+  --color-status-available: #22C55E;
 
   --color-tertiary: #FFB59C;
   --color-on-tertiary: #5C1900;
@@ -77,30 +95,40 @@
   --color-error-container: #93000A;
   --color-on-error-container: #FFDAD6;
 
-  --color-background: #11131B;
-  --color-on-background: #E2E1ED;
-  --color-surface: #11131B;
-  --color-surface-dim: #11131B;
-  --color-surface-bright: #373942;
-  --color-surface-container-lowest: #0C0E16;
-  --color-surface-container-low: #1A1B23;
-  --color-surface-container: #1E1F27;
-  --color-surface-container-high: #282932;
-  --color-surface-container-highest: #33343D;
-  --color-on-surface: #E2E1ED;
-  --color-surface-variant: #434655;
-  --color-on-surface-variant: #C4C5D7;
-  --color-outline: #8E90A0;
-  --color-outline-variant: #434655;
-  --color-inverse-surface: #E2E1ED;
-  --color-inverse-on-surface: #2E3039;
-  --color-inverse-primary: #2151DA;
+  --color-background: #0F1117;
+  --color-on-background: #EAEAF0;
+  --color-surface: #0F1117;
+  --color-surface-dim: #0B0D12;
+  --color-surface-bright: #2B2F3D;
+  --color-surface-container-lowest: #161822;
+  --color-surface-container-low: #1B1E2A;
+  --color-surface-container: #222635;
+  --color-surface-container-high: #2A2E3F;
+  --color-surface-container-highest: #33384B;
+  --color-on-surface: #EAEAF0;
+  --color-surface-variant: #2A2E3F;
+  --color-on-surface-variant: #B3B7C7;
+  --color-outline: #858A9E;
+  --color-outline-variant: #2B2F40;
+  --color-inverse-surface: #EAEAF0;
+  --color-inverse-on-surface: #16181F;
+  --color-inverse-primary: #1240AB;
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --shadow-cta: 0 2px 8px rgba(249, 115, 22, 0.24);
+  --shadow-cta-hover: 0 8px 20px rgba(249, 115, 22, 0.32);
 }
 
 @theme inline {
+  /* Signature Orange CTA Tokens */
+  --color-cta: var(--color-cta);
+  --color-cta-hover: var(--color-cta-hover);
+  --color-on-cta: var(--color-on-cta);
+  --color-cta-soft: var(--color-cta-soft);
+  --color-cta-border: var(--color-cta-border);
+  --color-status-available: var(--color-status-available);
+
   /* Semantic Swiss Studio Editorial Colors */
   --color-primary: var(--color-primary);
   --color-on-primary: var(--color-on-primary);
@@ -167,8 +195,8 @@
   --radius-full: 9999px;
 
   /* Motion */
-  --ease-state-change: ease-out;
-  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
 }
 
@@ -180,7 +208,12 @@ body {
   background-color: var(--color-surface);
   color: var(--color-on-surface);
   font-family: var(--font-body);
-  transition: background-color 160ms ease-out, color 160ms ease-out;
+  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+
+::selection {
+  background-color: var(--color-cta);
+  color: var(--color-on-cta);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -197,17 +230,18 @@ body {
 /* Swiss Studio Editorial Typography Utilities */
 .type-display-lg {
   font-family: var(--font-display);
-  font-size: 32px;
-  line-height: 36px;
-  letter-spacing: -0.5px;
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: -0.6px;
   font-weight: 500;
+  font-optical-sizing: auto;
 }
 
 @media (min-width: 768px) {
   .type-display-lg {
     font-size: 64px;
     line-height: 68px;
-    letter-spacing: -1.5px;
+    letter-spacing: -1.6px;
   }
 }
 
@@ -217,6 +251,7 @@ body {
   line-height: 34px;
   letter-spacing: -0.4px;
   font-weight: 500;
+  font-optical-sizing: auto;
 }
 
 @media (min-width: 768px) {
@@ -233,6 +268,7 @@ body {
   line-height: 30px;
   letter-spacing: -0.25px;
   font-weight: 500;
+  font-optical-sizing: auto;
 }
 
 @media (min-width: 768px) {
@@ -255,7 +291,7 @@ body {
   font-family: var(--font-title);
   font-size: 20px;
   line-height: 28px;
-  letter-spacing: -0.1px;
+  letter-spacing: -0.15px;
   font-weight: 600;
 }
 
@@ -270,7 +306,7 @@ body {
 .type-body-lg {
   font-family: var(--font-body);
   font-size: 18px;
-  line-height: 28px;
+  line-height: 29px;
   font-weight: 400;
 }
 
@@ -293,7 +329,7 @@ body {
   font-family: var(--font-label);
   font-size: 12px;
   line-height: 16px;
-  letter-spacing: 0.25px;
+  letter-spacing: 0.35px;
   font-weight: 400;
 }
 
@@ -301,8 +337,60 @@ body {
   font-family: var(--font-label);
   font-size: 11px;
   line-height: 14px;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
   font-weight: 400;
+}
+
+/* Signature Solid Orange CTA Button (Zero Gradients) */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-cta);
+  color: var(--color-on-cta);
+  box-shadow: var(--shadow-cta);
+  transition:
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-cta:hover {
+  background-color: var(--color-cta-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-cta-hover);
+}
+
+.btn-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Secondary Tactile Button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline-variant);
+  transition:
+    background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-container-low);
+  border-color: var(--color-outline);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0) scale(0.98);
 }
 
 /* Editorial Card Surface */
@@ -311,15 +399,70 @@ body {
   border: 1px solid var(--color-outline-variant);
   border-radius: 20px;
   box-shadow: var(--shadow-card);
-  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 120ms ease-out,
-    box-shadow 240ms cubic-bezier(0.2, 0, 0, 1);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease-out,
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .editorial-card-interactive:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-primary);
+  transform: translateY(-4px);
+  border-color: var(--color-cta);
   box-shadow: var(--shadow-card-hover);
+}
+
+/* Crisp Animated Underline for Nav Links */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--color-cta);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 9999px;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* GPU-Composited Entrance & Scroll Reveal Motion */
+@keyframes editorial-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-rise {
+  animation: editorial-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Editorial MDX Case Study Prose */
@@ -362,7 +505,7 @@ body {
 }
 
 .editorial-prose a {
-  color: var(--color-primary);
+  color: var(--color-cta);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -384,7 +527,7 @@ body {
 }
 
 .editorial-prose li::marker {
-  color: var(--color-primary);
+  color: var(--color-cta);
 }
 
 .editorial-prose code {
@@ -398,7 +541,7 @@ body {
 }
 
 .editorial-prose blockquote {
-  border-left: 3px solid var(--color-primary);
+  border-left: 3px solid var(--color-cta);
   padding-left: 1rem;
   font-style: italic;
   color: var(--color-on-surface);

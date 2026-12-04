@@ -95,13 +95,13 @@ export default function ContactForm() {
 
     if (submittedData) {
         return (
-            <div className="flex flex-col items-start gap-6 py-4">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-low border border-outline-variant text-primary">
+            <div className="flex flex-col items-start gap-6 py-4 animate-editorial-rise">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-cta-soft border border-cta-border text-cta">
                     <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                    <span className="type-label-md text-secondary">INQUIRY PREPARED</span>
+                    <span className="type-label-md text-cta">INQUIRY PREPARED</span>
                     <h2 className="type-headline-lg text-on-surface">
                         Thanks, {submittedData.name}.
                     </h2>
@@ -115,17 +115,20 @@ export default function ContactForm() {
                     <button
                         type="button"
                         onClick={handleReset}
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-120 ease-out type-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="btn-secondary px-6 py-3 type-label-lg cursor-pointer"
                     >
                         Send another message
                     </button>
 
                     <Link
                         href="/projects"
-                        className="inline-flex items-center gap-1.5 type-label-lg text-primary hover:underline"
+                        className="group inline-flex items-center gap-1.5 type-label-lg text-cta hover:underline"
                     >
                         <span>Back to projects</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        <ArrowRight
+                            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                            aria-hidden="true"
+                        />
                     </Link>
                 </div>
             </div>
@@ -147,10 +150,10 @@ export default function ContactForm() {
                                 onClick={() => setInquiryType(item.id)}
                                 aria-pressed={isSelected}
                                 className={cn(
-                                    "inline-flex items-center px-4 py-1.5 rounded-full border type-label-md transition-colors duration-120 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+                                    "inline-flex items-center px-4 py-1.5 rounded-full border type-label-md transition-all duration-150 ease-out cursor-pointer active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
                                     isSelected
-                                        ? "bg-primary text-on-primary border-primary"
-                                        : "bg-surface-container-low text-on-surface border-outline-variant hover:bg-surface-container"
+                                        ? "bg-cta text-on-cta border-cta"
+                                        : "bg-surface-container-low text-on-surface border-outline-variant hover:bg-surface-container hover:border-outline"
                                 )}
                             >
                                 {item.id}
@@ -177,7 +180,7 @@ export default function ContactForm() {
                             if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                         }}
                         placeholder="Adaeze Okafor"
-                        className="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface type-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface type-body-md placeholder:text-outline focus:outline-none focus:border-cta focus:ring-2 focus:ring-cta/20 transition-colors"
                     />
                     {errors.name && <span className="type-label-md text-error">{errors.name}</span>}
                 </div>
@@ -197,7 +200,7 @@ export default function ContactForm() {
                             if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                         }}
                         placeholder="adaeze@company.com"
-                        className="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface type-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface type-body-md placeholder:text-outline focus:outline-none focus:border-cta focus:ring-2 focus:ring-cta/20 transition-colors"
                     />
                     {errors.email && <span className="type-label-md text-error">{errors.email}</span>}
                 </div>
@@ -216,7 +219,7 @@ export default function ContactForm() {
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
                         placeholder="Vendora Labs"
-                        className="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface type-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface type-body-md placeholder:text-outline focus:outline-none focus:border-cta focus:ring-2 focus:ring-cta/20 transition-colors"
                     />
                 </div>
 
@@ -229,7 +232,7 @@ export default function ContactForm() {
                         name="timeline"
                         value={timeline}
                         onChange={(e) => setTimeline(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface type-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface type-body-md focus:outline-none focus:border-cta focus:ring-2 focus:ring-cta/20 transition-colors"
                     >
                         <option value="Immediate (this month)">Immediate (this month)</option>
                         <option value="1–2 months">1–2 months</option>
@@ -260,7 +263,7 @@ export default function ContactForm() {
                         if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                     }}
                     placeholder="Share what you're building, the platform (web, mobile, or both), and any key goals..."
-                    className="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface type-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors resize-y"
+                    className="w-full px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-on-surface type-body-md placeholder:text-outline focus:outline-none focus:border-cta focus:ring-2 focus:ring-cta/20 transition-colors resize-y"
                 />
                 {errors.message && <span className="type-label-md text-error">{errors.message}</span>}
             </div>
@@ -273,9 +276,12 @@ export default function ContactForm() {
 
                 <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container dark:hover:text-white transition-colors duration-120 ease-out type-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface cursor-pointer"
+                    className="btn-cta group px-6 py-3.5 type-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 focus-visible:ring-offset-surface cursor-pointer"
                 >
-                    <Send className="w-4 h-4" aria-hidden="true" />
+                    <Send
+                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                    />
                     <span>Send inquiry</span>
                 </button>
             </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Gauge, Layers, Mail, MousePointerClick } from "lucide-react";
+import Reveal from "@/components/Reveal";
 import blurData from "@/lib/blurData.json";
 import { createMetadata } from "@/lib/metadata";
 
@@ -41,13 +42,13 @@ export default function AboutPage() {
             <section className="max-w-7xl mx-auto px-4 md:px-12 py-12 md:py-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div className="lg:col-span-7 flex flex-col items-start gap-5 md:gap-6">
-                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary border border-outline-variant">
-                            <span className="w-2 h-2 rounded-full bg-secondary-container" aria-hidden="true" />
+                        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant">
+                            <span className="w-2 h-2 rounded-full bg-cta" aria-hidden="true" />
                             <span className="type-label-md">Web &amp; Mobile Developer &middot; Educator</span>
                         </div>
 
                         <h1 className="type-display-lg text-on-surface text-balance">
-                            Clarity in code, patience in teaching.
+                            Clarity in code, <em className="italic text-cta font-normal">patience</em> in teaching.
                         </h1>
 
                         <p className="type-body-lg text-on-surface-variant text-pretty max-w-prose">
@@ -59,15 +60,18 @@ export default function AboutPage() {
                         <div className="flex flex-wrap items-center gap-3 pt-1">
                             <Link
                                 href="/projects"
-                                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container dark:hover:text-white transition-colors duration-120 ease-out type-label-lg"
+                                className="btn-cta group px-6 py-3.5 type-label-lg"
                             >
                                 <span>Explore my work</span>
-                                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                                <ArrowRight
+                                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                                    aria-hidden="true"
+                                />
                             </Link>
 
                             <Link
                                 href="/contact"
-                                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-120 ease-out type-label-lg"
+                                className="btn-secondary px-6 py-3.5 type-label-lg"
                             >
                                 Get in touch
                             </Link>
@@ -75,13 +79,13 @@ export default function AboutPage() {
                     </div>
 
                     <div className="lg:col-span-5">
-                        <div className="relative h-80 md:h-96 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low shadow-sm">
+                        <div className="relative h-80 md:h-96 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low shadow-sm group">
                             <Image
                                 src="/images/mfon.webp"
                                 alt="Portrait of Mfon Francis"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 40vw"
-                                className="object-cover"
+                                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                                 priority
                                 placeholder={blurMap.mfon ? "blur" : "empty"}
                                 blurDataURL={blurMap.mfon}
@@ -94,14 +98,14 @@ export default function AboutPage() {
             {/* Teaching & Engineering Background */}
             <section className="max-w-7xl mx-auto px-4 md:px-12 py-14 md:py-20 border-t border-outline-variant">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <div className="lg:col-span-4 flex flex-col gap-2">
-                        <span className="type-label-md text-primary">BACKGROUND</span>
+                    <Reveal className="lg:col-span-4 flex flex-col gap-2">
+                        <span className="type-label-md text-cta">01 / BACKGROUND</span>
                         <h2 className="type-headline-lg text-on-surface text-balance">
                             Classroom to production
                         </h2>
-                    </div>
+                    </Reveal>
 
-                    <div className="lg:col-span-8 flex flex-col gap-5">
+                    <Reveal delay={80} className="lg:col-span-8 flex flex-col gap-5">
                         <p className="type-body-lg text-on-surface-variant text-pretty max-w-prose">
                             Teaching students at Brain Island International School how to break down problems, debug
                             step by step, and write readable code sharpened how I build software for real teams.
@@ -134,33 +138,34 @@ export default function AboutPage() {
                                 </p>
                             </div>
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
             </section>
 
             {/* How I Work */}
             <section className="max-w-7xl mx-auto px-4 md:px-12 py-14 md:py-20 border-t border-outline-variant">
-                <div className="flex flex-col gap-1 mb-8">
-                    <span className="type-label-md text-primary">HOW I WORK</span>
+                <Reveal className="flex flex-col gap-1.5 mb-8">
+                    <span className="type-label-md text-cta">02 / HOW I WORK</span>
                     <h2 className="type-headline-lg text-on-surface text-balance">
                         Principles I ship by
                     </h2>
-                </div>
+                </Reveal>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-                    {PRINCIPLES.map((principle) => {
+                    {PRINCIPLES.map((principle, idx) => {
                         const Icon = principle.icon;
                         return (
-                            <article
-                                key={principle.title}
-                                className="editorial-card p-6 flex flex-col gap-3 h-full"
-                            >
-                                <Icon className="w-6 h-6 text-primary" aria-hidden="true" />
-                                <h3 className="type-title-lg text-on-surface">{principle.title}</h3>
-                                <p className="type-body-md text-on-surface-variant text-pretty">
-                                    {principle.description}
-                                </p>
-                            </article>
+                            <Reveal key={principle.title} delay={idx * 80} className="h-full">
+                                <article className="editorial-card editorial-card-interactive p-6 flex flex-col gap-3 h-full">
+                                    <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-cta-soft text-cta">
+                                        <Icon className="w-5 h-5" aria-hidden="true" />
+                                    </div>
+                                    <h3 className="type-title-lg text-on-surface">{principle.title}</h3>
+                                    <p className="type-body-md text-on-surface-variant text-pretty">
+                                        {principle.description}
+                                    </p>
+                                </article>
+                            </Reveal>
                         );
                     })}
                 </div>
@@ -168,26 +173,28 @@ export default function AboutPage() {
 
             {/* Availability Contact CTA */}
             <section className="max-w-7xl mx-auto px-4 md:px-12 pb-16 md:pb-20">
-                <div className="editorial-card p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="flex flex-col gap-2 max-w-xl">
-                        <span className="type-label-md text-secondary">AVAILABILITY</span>
-                        <h2 className="type-headline-lg text-on-surface">
-                            Open to freelance &amp; full-time roles
-                        </h2>
-                        <p className="type-body-md text-on-surface-variant">
-                            Looking for a developer who cares about both product craft and clean engineering?
-                            Let&rsquo;s talk.
-                        </p>
-                    </div>
+                <Reveal>
+                    <div className="editorial-card p-6 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div className="flex flex-col gap-2 max-w-xl">
+                            <span className="type-label-md text-cta">03 / AVAILABILITY</span>
+                            <h2 className="type-headline-lg text-on-surface">
+                                Open to freelance &amp; full-time roles
+                            </h2>
+                            <p className="type-body-md text-on-surface-variant">
+                                Looking for a developer who cares about both product craft and clean engineering?
+                                Let&rsquo;s talk.
+                            </p>
+                        </div>
 
-                    <Link
-                        href="/contact"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container dark:hover:text-white transition-colors duration-120 ease-out type-label-lg shrink-0"
-                    >
-                        <Mail className="w-4 h-4" aria-hidden="true" />
-                        <span>Start a conversation</span>
-                    </Link>
-                </div>
+                        <Link
+                            href="/contact"
+                            className="btn-cta group px-6 py-3.5 type-label-lg shrink-0"
+                        >
+                            <Mail className="w-4 h-4" aria-hidden="true" />
+                            <span>Start a conversation</span>
+                        </Link>
+                    </div>
+                </Reveal>
             </section>
         </main>
     );

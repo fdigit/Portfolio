@@ -24,7 +24,7 @@ export default function Error({
                 <button
                     type="button"
                     onClick={reset}
-                    className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container transition-colors type-label-lg cursor-pointer"
+                    className="btn-cta px-5 py-2.5 type-label-lg cursor-pointer"
                 >
                     Try again
                 </button>

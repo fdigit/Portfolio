@@ -20,14 +20,14 @@ export default function ProjectCard(project: Project) {
                 {project.image && !imageError && (
                     <Link
                         href={`/projects/${project.slug}`}
-                        className="relative h-48 overflow-hidden rounded-md bg-surface-container-low block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="relative h-48 overflow-hidden rounded-md bg-surface-container-low block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
                     >
                         <Image
                             src={project.image}
                             alt={`${project.title} preview`}
                             fill
                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                             onError={() => setImageError(true)}
                             placeholder={blurMap[project.image] ? "blur" : "empty"}
                             blurDataURL={blurMap[project.image]}
@@ -40,7 +40,7 @@ export default function ProjectCard(project: Project) {
                     <h2 className="type-title-lg text-on-surface">
                         <Link
                             href={`/projects/${project.slug}`}
-                            className="hover:text-primary transition-colors duration-120"
+                            className="hover:text-cta transition-colors duration-150"
                         >
                             {project.title}
                         </Link>
@@ -66,10 +66,13 @@ export default function ProjectCard(project: Project) {
             <footer className="flex items-center justify-between gap-4 pt-4 border-t border-outline-variant">
                 <Link
                     href={`/projects/${project.slug}`}
-                    className="type-label-lg text-primary hover:underline inline-flex items-center gap-1.5"
+                    className="group type-label-lg text-cta hover:underline inline-flex items-center gap-1.5"
                 >
                     <span>View case study</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight
+                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                    />
                 </Link>
 
                 {project.url && (
@@ -78,10 +81,13 @@ export default function ProjectCard(project: Project) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open ${project.title} live site`}
-                        className="type-label-lg text-on-surface-variant hover:text-on-surface inline-flex items-center gap-1 transition-colors duration-120"
+                        className="group type-label-lg text-on-surface-variant hover:text-on-surface inline-flex items-center gap-1 transition-colors duration-150"
                     >
                         <span>Live</span>
-                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                        <ArrowUpRight
+                            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            aria-hidden="true"
+                        />
                     </a>
                 )}
             </footer>

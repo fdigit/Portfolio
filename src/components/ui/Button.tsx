@@ -11,13 +11,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ({ className, variant = "primary", size = "md", ...props }, ref) => {
         const variants = {
-            primary:
-                "bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container dark:hover:text-white",
+            primary: "btn-cta",
             secondary:
-                "bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container",
-            outline:
-                "bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low",
-            ghost: "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low",
+                "bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-150",
+            outline: "btn-secondary",
+            ghost: "text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150",
         };
 
         const sizes = {
@@ -30,7 +28,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             <button
                 ref={ref}
                 className={cn(
-                    "inline-flex items-center justify-center gap-2 rounded-full transition-colors duration-120 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
+                    "inline-flex items-center justify-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
                     variants[variant],
                     sizes[size],
                     className
