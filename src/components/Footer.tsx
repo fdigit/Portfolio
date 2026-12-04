@@ -1,57 +1,41 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
 import { SITE_CONFIG, NAV_LINKS } from "@/lib/constants";
 
 export default function Footer() {
     return (
-        <footer className="bg-bg-dark py-12" role="contentinfo">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {/* Brand */}
-                    <div>
-                        <h3 className="text-2xl font-bold text-text-light mb-4">{SITE_CONFIG.name}</h3>
-                        <p className="text-gray-light max-w-xs">
-                            Building modern web apps and mobile experiences with passion and precision.
-                        </p>
-                    </div>
+        <footer className="border-t border-outline-variant bg-surface-container-low" role="contentinfo">
+            <div className="max-w-7xl mx-auto px-4 md:px-12 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div className="flex flex-col gap-1">
+                    <span className="type-title-md text-on-surface">{SITE_CONFIG.name}</span>
+                    <span className="type-body-md text-on-surface-variant">
+                        Building modern web apps and mobile experiences with clarity and precision.
+                    </span>
+                </div>
 
-                    {/* Quick Links */}
-                    <nav aria-label="Footer navigation">
-                        <h4 className="text-lg font-semibold text-text-light mb-4">Quick Links</h4>
-                        <ul className="space-y-2">
-                            {NAV_LINKS.map((link) => (
-                                <li key={link.href}>
-                                    <Link
-                                        href={link.href}
-                                        className="text-gray-light hover:text-primary-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-dark rounded"
-                                    >
-                                        {link.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-
-                    {/* Social & Contact */}
-                    <div>
-                        <h4 className="text-lg font-semibold text-text-light mb-4">Connect</h4>
-                        <div className="mb-4" role="list">
-                            {/* Socials have been removed as requested */}
-                        </div>
-                        <a
-                            href={`mailto:${SITE_CONFIG.email}`}
-                            className="flex items-center text-gray-light hover:text-primary-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-dark rounded"
-                            aria-label={`Send email to ${SITE_CONFIG.email}`}
+                <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
+                    {NAV_LINKS.map((link) => (
+                        <Link
+                            key={link.href}
+                            href={link.href}
+                            className="type-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-120 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                         >
-                            <Mail size={20} className="mr-2" />
-                            {SITE_CONFIG.email}
-                        </a>
-                    </div>
-                </div>
+                            {link.name}
+                        </Link>
+                    ))}
+                    <a
+                        href={`mailto:${SITE_CONFIG.email}`}
+                        className="type-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                        aria-label={`Send email to ${SITE_CONFIG.email}`}
+                    >
+                        {SITE_CONFIG.email}
+                    </a>
+                </nav>
+            </div>
 
-                <div className="border-t border-gray-dark mt-12 pt-8 text-center text-gray-light text-sm">
+            <div className="max-w-7xl mx-auto px-4 md:px-12 py-4 border-t border-outline-variant">
+                <p className="type-label-md text-on-surface-variant tabular-nums">
                     &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
-                </div>
+                </p>
             </div>
         </footer>
     );

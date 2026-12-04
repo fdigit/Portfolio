@@ -3,7 +3,6 @@
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 
 export default function ThemeToggle() {
     const { setTheme, resolvedTheme } = useTheme();
@@ -13,27 +12,21 @@ export default function ThemeToggle() {
         () => false
     );
 
-    if (!mounted) return <div className="w-10 h-10" />;
+    if (!mounted) {
+        return <div className="w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low" />;
+    }
 
     const isDark = resolvedTheme === "dark";
 
     return (
         <button
+            type="button"
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="relative flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container hover:border-outline transition-colors duration-120 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+            title={`Switch to ${isDark ? "light" : "dark"} theme`}
         >
-            <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                    key={isDark ? "dark" : "light"}
-                    initial={{ y: -20, opacity: 0, rotate: -90 }}
-                    animate={{ y: 0, opacity: 1, rotate: 0 }}
-                    exit={{ y: 20, opacity: 0, rotate: 90 }}
-                    transition={{ duration: 0.2 }}
-                >
-                    {isDark ? <Moon size={20} /> : <Sun size={20} />}
-                </motion.div>
-            </AnimatePresence>
+            {isDark ? <Sun className="w-4 h-4" aria-hidden="true" /> : <Moon className="w-4 h-4" aria-hidden="true" />}
         </button>
     );
 }

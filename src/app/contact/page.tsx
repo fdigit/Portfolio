@@ -1,113 +1,102 @@
 "use client";
 
-import { Mail, Phone, MapPin, Sparkles, Send } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, Phone } from "lucide-react";
+import { toast } from "sonner";
 import ContactForm from "@/components/forms/ContactForm";
-import { motion } from "framer-motion";
-import ScrollReveal from "@/components/animations/ScrollReveal";
 import { SITE_CONFIG } from "@/lib/constants";
 
 export default function ContactPage() {
+    const [copied, setCopied] = useState(false);
+
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(SITE_CONFIG.email);
+            setCopied(true);
+            toast.success("Email address copied to clipboard.");
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            toast.error("Could not copy email. You can click it directly to email.");
+        }
+    };
+
     return (
-        <main className="min-h-screen">
-            {/* Hero Section */}
-            <section className="relative py-20 md:py-32 overflow-hidden">
-                {/* Background gradient */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-purple/5 to-pink/10" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(37,99,235,0.1),transparent_50%)]" />
-                
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <ScrollReveal direction="up" delay={0.1}>
-                        <div className="text-center mb-12 md:mb-16">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full border border-primary/20 dark:border-primary/30 shadow-sm mb-6">
-                                <Sparkles size={16} className="text-primary" />
-                                <span className="text-sm font-medium text-gray-dark dark:text-gray-200">Let's Work Together</span>
-                            </div>
-                            
-                            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-text-dark dark:text-text-light mb-4 md:mb-6 leading-tight">
-                                Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple">Touch</span>
-                            </h1>
-                            
-                            <p className="text-base sm:text-lg md:text-xl text-gray-dark dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                                Have a project in mind or just want to say hi? I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
-                            </p>
+        <main id="contact-form-section" className="flex-1">
+            <section className="max-w-7xl mx-auto px-4 md:px-12 py-12 md:py-20">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    {/* Left Column: Intro & Direct Info */}
+                    <div className="lg:col-span-5 flex flex-col items-start gap-6">
+                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary border border-outline-variant">
+                            <span className="w-2 h-2 rounded-full bg-secondary-container" aria-hidden="true" />
+                            <span className="type-label-md">Available for new projects</span>
                         </div>
-                    </ScrollReveal>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16">
-                        {/* Contact Info Cards */}
-                        <ScrollReveal direction="left" delay={0.2}>
-                            <div className="space-y-6">
-                                {/* Email Card */}
-                                <motion.a
-                                    href={`mailto:${SITE_CONFIG.email}`}
-                                    className="block p-6 md:p-8 bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-xl transition-all duration-300 group"
-                                    whileHover={{ scale: 1.02, y: -4 }}
-                                    whileTap={{ scale: 0.98 }}
-                                >
-                                    <div className="flex items-start gap-4 md:gap-6">
-                                        <div className="p-3 md:p-4 bg-primary/10 dark:bg-primary/20 rounded-xl group-hover:bg-primary/20 dark:group-hover:bg-primary/30 transition-colors flex-shrink-0">
-                                            <Mail size={24} className="text-primary md:w-7 md:h-7" />
-                                        </div>
-                                        <div className="flex-1 min-w-0">
-                                            <h3 className="text-lg md:text-xl font-bold text-text-dark dark:text-text-light mb-2">Email</h3>
-                                            <p className="text-base md:text-lg text-gray-dark dark:text-gray-300 break-all group-hover:text-primary transition-colors">
-                                                {SITE_CONFIG.email}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </motion.a>
+                        <h1 className="type-headline-lg md:text-[48px] md:leading-[54px] md:tracking-[-1px] font-display text-on-surface text-balance">
+                            Let&rsquo;s build together.
+                        </h1>
 
-                                {/* Phone Card */}
-                                <motion.a
-                                    href={`tel:${SITE_CONFIG.phone}`}
-                                    className="block p-6 md:p-8 bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-xl transition-all duration-300 group"
-                                    whileHover={{ scale: 1.02, y: -4 }}
-                                    whileTap={{ scale: 0.98 }}
-                                >
-                                    <div className="flex items-start gap-4 md:gap-6">
-                                        <div className="p-3 md:p-4 bg-green-500/10 dark:bg-green-500/20 rounded-xl group-hover:bg-green-500/20 dark:group-hover:bg-green-500/30 transition-colors flex-shrink-0">
-                                            <Phone size={24} className="text-green-600 dark:text-green-400 md:w-7 md:h-7" />
-                                        </div>
-                                        <div className="flex-1 min-w-0">
-                                            <h3 className="text-lg md:text-xl font-bold text-text-dark dark:text-text-light mb-2">Phone / WhatsApp</h3>
-                                            <p className="text-base md:text-lg text-gray-dark dark:text-gray-300 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
-                                                {SITE_CONFIG.phone}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </motion.a>
+                        <p className="type-body-lg text-on-surface-variant text-pretty max-w-prose">
+                            Whether you&rsquo;re hiring for a product engineering team or scoping a new web or mobile
+                            build, share a few details and I&rsquo;ll reply within one business day.
+                        </p>
 
-                                {/* Location Card */}
-                                <motion.div
-                                    className="block p-6 md:p-8 bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg"
-                                >
-                                    <div className="flex items-start gap-4 md:gap-6">
-                                        <div className="p-3 md:p-4 bg-purple-500/10 dark:bg-purple-500/20 rounded-xl flex-shrink-0">
-                                            <MapPin size={24} className="text-purple-600 dark:text-purple-400 md:w-7 md:h-7" />
-                                        </div>
-                                        <div className="flex-1 min-w-0">
-                                            <h3 className="text-lg md:text-xl font-bold text-text-dark dark:text-text-light mb-2">Location</h3>
-                                            <p className="text-base md:text-lg text-gray-dark dark:text-gray-300">
-                                                Port Harcourt, Nigeria
-                                            </p>
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            </div>
-                        </ScrollReveal>
-
-                        {/* Contact Form */}
-                        <ScrollReveal direction="right" delay={0.3}>
-                            <div className="bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 p-6 md:p-8 lg:p-10 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700">
-                                <div className="flex items-center gap-3 mb-6 md:mb-8">
-                                    <div className="p-2 bg-primary/10 dark:bg-primary/20 rounded-lg">
-                                        <Send size={20} className="text-primary" />
-                                    </div>
-                                    <h2 className="text-2xl md:text-3xl font-bold text-text-dark dark:text-text-light">Send me a message</h2>
+                        {/* Direct Contact Details Card */}
+                        <div className="w-full bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col gap-5">
+                            <div className="flex items-center justify-between gap-4">
+                                <div className="flex flex-col gap-1 min-w-0">
+                                    <span className="type-label-md text-on-surface-variant">DIRECT EMAIL</span>
+                                    <a
+                                        href={`mailto:${SITE_CONFIG.email}`}
+                                        className="type-title-md text-primary hover:underline truncate"
+                                    >
+                                        {SITE_CONFIG.email}
+                                    </a>
                                 </div>
-                                <ContactForm />
+                                <button
+                                    type="button"
+                                    onClick={handleCopyEmail}
+                                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-120 ease-out type-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                >
+                                    {copied ? (
+                                        <Check className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                                    ) : (
+                                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                                    )}
+                                    <span>{copied ? "Copied" : "Copy"}</span>
+                                </button>
                             </div>
-                        </ScrollReveal>
+
+                            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-outline-variant">
+                                <div className="flex flex-col gap-1">
+                                    <span className="type-label-md text-on-surface-variant">LOCATION</span>
+                                    <span className="type-body-md text-on-surface">{SITE_CONFIG.location}</span>
+                                </div>
+                                <div className="flex flex-col gap-1">
+                                    <span className="type-label-md text-on-surface-variant">RESPONSE TIME</span>
+                                    <span className="type-body-md text-on-surface">{SITE_CONFIG.responseTime}</span>
+                                </div>
+                            </div>
+
+                            <div className="pt-4 border-t border-outline-variant flex items-center justify-between gap-4">
+                                <div className="flex flex-col gap-1">
+                                    <span className="type-label-md text-on-surface-variant">PHONE / WHATSAPP</span>
+                                    <a
+                                        href={`tel:${SITE_CONFIG.phone}`}
+                                        className="type-body-md text-on-surface hover:text-primary transition-colors inline-flex items-center gap-1.5 tabular-nums"
+                                    >
+                                        <Phone className="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true" />
+                                        <span>{SITE_CONFIG.phone}</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Right Column: Interactive Inquiry Form */}
+                    <div className="lg:col-span-7">
+                        <div className="editorial-card p-6 md:p-8">
+                            <ContactForm />
+                        </div>
                     </div>
                 </div>
             </section>

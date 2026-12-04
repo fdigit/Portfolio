@@ -12,6 +12,9 @@ export interface Project {
     role?: string;
     timeline?: string;
     year?: string;
+    region?: string;
+    deliverable?: string;
+    category?: string;
     featured?: boolean;
     order?: number;
 }

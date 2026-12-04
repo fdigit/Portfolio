@@ -1,244 +1,390 @@
 "use client";
 
-import Hero from "@/components/Hero";
-import ProjectCard from "@/components/ProjectCard";
-import TechStack from "@/components/TechStack";
-import ScrollReveal from "@/components/animations/ScrollReveal";
-import AnimatedCTA from "@/components/AnimatedCTA";
-import { Button } from "@/components/ui/Button";
-import Link from "next/link";
-import { Project } from "@/types";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { Project } from "@/types";
+import { CORE_STACK, SITE_CONFIG } from "@/lib/constants";
+import { getProjectCategoryLabel, getProjectTechTags } from "@/lib/project-helpers";
 import blurData from "@/lib/blurData.json";
-import { motion } from "framer-motion";
 
-export default function HomeClient({ featuredProjects }: { featuredProjects: Project[] }) {
+interface HomeClientProps {
+    featuredProjects: Project[];
+    totalProjects: number;
+}
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.15,
-            },
-        },
-    };
+const TOOLKIT_GROUPS = [
+    {
+        title: "Web experiences",
+        description: "Interfaces that are fast, maintainable, and designed around real user needs.",
+        items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    },
+    {
+        title: "APIs & data",
+        description: "The dependable services and data layers behind product experiences.",
+        items: ["Node.js", "Express", "MongoDB", "PostgreSQL"],
+    },
+    {
+        title: "Mobile & services",
+        description: "Cross-platform apps and managed services that help teams ship efficiently.",
+        items: ["React Native", "Firebase"],
+    },
+];
+
+export default function HomeClient({ featuredProjects, totalProjects }: HomeClientProps) {
+    const [leadProject, ...secondaryProjects] = featuredProjects;
+    const blurMap = blurData as Record<string, string>;
 
     return (
-        <main className="min-h-screen">
-            <Hero />
+        <main id="top" className="flex-1">
+            {/* Oversized Type Hero */}
+            <section className="max-w-7xl mx-auto px-4 md:px-12 pt-10 md:pt-20 pb-8">
+                <div className="flex flex-col items-start gap-5 md:gap-6 max-w-4xl">
+                    {/* Availability Chip */}
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-lowest text-secondary border border-outline-variant">
+                        <span className="w-2 h-2 rounded-full bg-secondary-container" aria-hidden="true" />
+                        <span className="type-label-md">Available for new projects</span>
+                    </div>
 
-            {/* Tech Stack Section */}
-            <TechStack />
+                    {/* Display Headline */}
+                    <h1 className="type-display-lg text-on-surface text-balance">
+                        Hi, I&rsquo;m Mfon Francis &mdash; I build thoughtful web &amp; mobile products.
+                    </h1>
 
-            {/* Featured Projects Section */}
-            <section className="py-24 relative overflow-hidden">
-                {/* Background decoration */}
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
-                
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <motion.div
-                        variants={containerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, margin: "-100px" }}
-                        className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6"
-                    >
-                        <ScrollReveal direction="right" delay={0.1}>
-                            <div>
-                                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-text-dark">
-                                    Featured Projects
-                                </h2>
-                                <p className="text-gray-dark max-w-xl text-lg">
-                                    A selection of my best work, ranging from web applications to mobile solutions.
-                                </p>
-                            </div>
-                        </ScrollReveal>
-                        <ScrollReveal direction="left" delay={0.2}>
-                            <Link href="/projects" className="hidden md:block">
-                                <Button variant="outline" size="lg" className="hover:shadow-glow">
-                                    View All Projects
-                                </Button>
-                            </Link>
-                        </ScrollReveal>
-                    </motion.div>
+                    {/* Lead Copy */}
+                    <p className="type-body-lg text-on-surface-variant text-pretty max-w-prose">
+                        Web &amp; Mobile Developer focused on reliable performance, clear design, and useful user
+                        experiences&mdash;from polished interfaces to dependable APIs.
+                    </p>
 
-                    <motion.div
-                        variants={containerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, margin: "-50px" }}
-                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-                    >
-                        {featuredProjects.map((project, index) => (
-                            <motion.div
-                                key={project.slug}
-                                variants={{
-                                    hidden: { opacity: 0, y: 50 },
-                                    visible: {
-                                        opacity: 1,
-                                        y: 0,
-                                        transition: {
-                                            duration: 0.6,
-                                            delay: index * 0.1,
-                                            ease: "easeOut" as const,
-                                        },
-                                    },
-                                }}
+                    {/* Primary & Secondary CTAs */}
+                    <div className="flex flex-wrap items-center gap-3 md:gap-4 pt-1">
+                        <a
+                            href="#projects"
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container dark:hover:text-white transition-colors duration-120 ease-out type-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                        >
+                            <span>View my projects</span>
+                            <ArrowDown className="w-4 h-4" aria-hidden="true" />
+                        </a>
+
+                        <Link
+                            href="/about"
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-120 ease-out type-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                        >
+                            <span>About Mfon</span>
+                        </Link>
+                    </div>
+
+                    {/* Core Stack Strip */}
+                    <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-outline-variant w-full">
+                        <span className="type-label-md text-on-surface-variant mr-2">Core stack:</span>
+                        {CORE_STACK.map((tech) => (
+                            <span
+                                key={tech}
+                                className="inline-flex items-center px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface border border-outline-variant type-label-md"
                             >
-                                <ProjectCard {...project} />
-                            </motion.div>
+                                {tech}
+                            </span>
                         ))}
-                    </motion.div>
-
-                    <ScrollReveal direction="up" delay={0.3}>
-                        <div className="mt-12 text-center md:hidden">
-                            <Link href="/projects">
-                                <Button variant="outline" size="lg">
-                                    View All Projects
-                                </Button>
-                            </Link>
-                        </div>
-                    </ScrollReveal>
-                </div>
-            </section>
-
-            {/* About Preview Section */}
-            <section className="py-24 bg-bg-white relative overflow-hidden">
-                {/* Decorative elements */}
-                <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary/10 to-purple/10 rounded-full blur-3xl -z-0" />
-                <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-br from-pink/10 to-accent/10 rounded-full blur-3xl -z-0" />
-                
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                        <ScrollReveal direction="left" delay={0.1}>
-                            <div className="relative">
-                                <motion.div
-                                    className="aspect-square rounded-2xl overflow-hidden bg-gray-light shadow-2xl"
-                                    whileHover={{ scale: 1.02 }}
-                                    transition={{ type: "spring", stiffness: 300 }}
-                                >
-                                    <div className="w-full h-full flex items-center justify-center text-gray-dark bg-gradient-to-br from-primary/10 to-purple/10">
-                                        <Image
-                                            src="/images/mfon.webp"
-                                            alt="About Mfon"
-                                            width={400}
-                                            height={400}
-                                            className="object-cover rounded-2xl"
-                                            placeholder="blur"
-                                            blurDataURL={(blurData as Record<string, string>).mfon}
-                                        />
-                                    </div>
-                                </motion.div>
-                                <motion.div
-                                    className="absolute -bottom-6 -right-6 w-48 h-48 bg-gradient-to-br from-primary/20 to-purple/20 rounded-full blur-3xl -z-10"
-                                    animate={{
-                                        scale: [1, 1.2, 1],
-                                        opacity: [0.3, 0.5, 0.3],
-                                    }}
-                                    transition={{
-                                        duration: 4,
-                                        repeat: Infinity,
-                                        ease: "easeInOut",
-                                    }}
-                                />
-                            </div>
-                        </ScrollReveal>
-
-                        <ScrollReveal direction="right" delay={0.2}>
-                            <div>
-                                <h2 className="text-3xl md:text-4xl font-bold mb-6 text-text-dark">
-                                    About Me
-                                </h2>
-                                <p className="text-lg text-gray-dark mb-6 leading-relaxed">
-                                    I'm a passionate developer with a knack for teaching. I've helped students at Brain Island International School master the basics of coding, and I bring that same clarity and patience to my development work.
-                                </p>
-                                <p className="text-lg text-gray-dark mb-8 leading-relaxed">
-                                    Whether I'm building a complex web app or a cross-platform mobile solution, I focus on creating intuitive, user-friendly experiences.
-                                </p>
-                                <Link href="/about">
-                                    <Button
-                                        variant="gradient"
-                                        size="lg"
-                                        className="text-white hover:shadow-[0_0_50px_rgba(249,115,22,0.8)]"
-                                    >
-                                        Learn More About Me
-                                    </Button>
-                                </Link>
-                            </div>
-                        </ScrollReveal>
                     </div>
                 </div>
             </section>
 
-            {/* Contact CTA Section */}
-            <section className="py-24 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-purple/10 to-pink/10" />
-                
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-                    <ScrollReveal direction="fade" delay={0.1}>
-                        <motion.div
-                            className="bg-gradient-to-br from-primary via-purple to-pink p-12 md:p-16 rounded-3xl text-text-light shadow-2xl relative overflow-hidden"
-                            whileHover={{ scale: 1.02 }}
-                            transition={{ type: "spring", stiffness: 300 }}
+            {/* Featured Projects (1 + 2 Showcase Grid) */}
+            <section
+                id="projects"
+                className="max-w-7xl mx-auto px-4 md:px-12 py-14 md:py-20 border-t border-outline-variant"
+            >
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div className="flex flex-col gap-1">
+                        <span className="type-label-md text-primary">SELECTED WORK</span>
+                        <h2 className="type-headline-lg text-on-surface text-balance">Featured Projects</h2>
+                    </div>
+                    <div className="flex flex-col md:items-end gap-2">
+                        <p className="type-body-md text-on-surface-variant max-w-md md:text-right text-pretty">
+                            A selection of shipped web applications and cross-platform mobile products.
+                        </p>
+                        <Link
+                            href="/projects"
+                            className="inline-flex items-center gap-1.5 type-label-lg text-primary hover:underline"
                         >
-                            {/* Animated background - Bright Orange! */}
-                            <motion.div
-                                className="absolute inset-0 bg-[length:200%_auto]"
-                                style={{
-                                    background: "linear-gradient(to right, #F97316, #FF6B35, #FF8C42)",
-                                }}
-                                animate={{
-                                    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-                                }}
-                                transition={{
-                                    duration: 5,
-                                    repeat: Infinity,
-                                    ease: "linear",
-                                }}
-                            />
-                            
-                            {/* Glassmorphism overlay */}
-                            <div className="absolute inset-0 bg-white/10 backdrop-blur-sm" />
-                            
-                            {/* Shimmer effect */}
-                            <motion.div
-                                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                                animate={{
-                                    x: ["-100%", "200%"],
-                                }}
-                                transition={{
-                                    duration: 3,
-                                    repeat: Infinity,
-                                    repeatDelay: 1,
-                                    ease: "easeInOut",
-                                }}
-                            />
+                            <span>View all {totalProjects} projects</span>
+                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                    </div>
+                </div>
 
-                            <div className="relative z-10">
-                                <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">
-                                    Have a project in mind?
-                                </h2>
-                                <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-                                    I'm currently available for freelance work and full-time opportunities. Let's build something amazing together.
-                                </p>
-                                <Link href="/contact">
-                                    <motion.div
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                    >
-                                        <Button
-                                            variant="outline"
-                                            size="lg"
-                                            className="bg-transparent border-2 border-white text-white hover:bg-white/10 hover:border-white/80 shadow-lg font-bold"
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    {/* Lead Project: 12-column split card */}
+                    {leadProject && (
+                        <article className="lg:col-span-12 editorial-card editorial-card-interactive p-5 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-center">
+                            <Link
+                                href={`/projects/${leadProject.slug}`}
+                                className="lg:col-span-7 relative h-64 sm:h-80 md:h-96 overflow-hidden rounded-md bg-surface-container-low block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            >
+                                <Image
+                                    src={leadProject.image}
+                                    alt={`${leadProject.title} interface preview`}
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 58vw"
+                                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                                    priority
+                                    placeholder={blurMap[leadProject.image] ? "blur" : "empty"}
+                                    blurDataURL={blurMap[leadProject.image]}
+                                />
+                            </Link>
+
+                            <div className="lg:col-span-5 flex flex-col justify-between gap-6 h-full py-1">
+                                <div className="flex flex-col gap-4">
+                                    <span className="type-label-md text-secondary">
+                                        {getProjectCategoryLabel(leadProject)}
+                                    </span>
+                                    <h3 className="type-headline-lg text-on-surface">
+                                        <Link
+                                            href={`/projects/${leadProject.slug}`}
+                                            className="hover:text-primary transition-colors duration-120"
                                         >
-                                            Contact Me
-                                        </Button>
-                                    </motion.div>
-                                </Link>
+                                            {leadProject.title}
+                                        </Link>
+                                    </h3>
+                                    <p className="type-body-md text-on-surface-variant text-pretty">
+                                        {leadProject.description}
+                                    </p>
+                                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                                        {getProjectTechTags(leadProject)
+                                            .slice(0, 4)
+                                            .map((tag) => (
+                                                <span
+                                                    key={tag}
+                                                    className="inline-flex items-center px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface border border-outline-variant type-label-md"
+                                                >
+                                                    {tag}
+                                                </span>
+                                            ))}
+                                    </div>
+                                </div>
+
+                                <footer className="flex flex-wrap items-center gap-3 pt-4 border-t border-outline-variant">
+                                    <Link
+                                        href={`/projects/${leadProject.slug}`}
+                                        className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container dark:hover:text-white transition-colors duration-120 ease-out type-label-lg"
+                                    >
+                                        <span>View case study</span>
+                                    </Link>
+                                    {leadProject.url && (
+                                        <a
+                                            href={leadProject.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-120 ease-out type-label-lg"
+                                        >
+                                            <span>Live site</span>
+                                            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                                        </a>
+                                    )}
+                                </footer>
                             </div>
-                        </motion.div>
-                    </ScrollReveal>
+                        </article>
+                    )}
+
+                    {/* Secondary Featured Projects: 6-column cards */}
+                    {secondaryProjects.map((project) => (
+                        <article
+                            key={project.slug}
+                            className="lg:col-span-6 editorial-card editorial-card-interactive p-5 md:p-6 flex flex-col justify-between gap-6 h-full"
+                        >
+                            <div className="flex flex-col gap-4">
+                                <Link
+                                    href={`/projects/${project.slug}`}
+                                    className="relative h-56 md:h-64 overflow-hidden rounded-md bg-surface-container-low block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                >
+                                    <Image
+                                        src={project.image}
+                                        alt={`${project.title} preview`}
+                                        fill
+                                        sizes="(max-width: 1024px) 100vw, 48vw"
+                                        className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                                        placeholder={blurMap[project.image] ? "blur" : "empty"}
+                                        blurDataURL={blurMap[project.image]}
+                                    />
+                                </Link>
+
+                                <header className="flex flex-col gap-1">
+                                    <span className="type-label-md text-secondary">
+                                        {getProjectCategoryLabel(project)}
+                                    </span>
+                                    <h3 className="type-headline-md text-on-surface">
+                                        <Link
+                                            href={`/projects/${project.slug}`}
+                                            className="hover:text-primary transition-colors duration-120"
+                                        >
+                                            {project.title}
+                                        </Link>
+                                    </h3>
+                                </header>
+
+                                <p className="type-body-md text-on-surface-variant text-pretty">
+                                    {project.description}
+                                </p>
+
+                                <div className="flex flex-wrap items-center gap-2">
+                                    {getProjectTechTags(project)
+                                        .slice(0, 3)
+                                        .map((tag) => (
+                                            <span
+                                                key={tag}
+                                                className="inline-flex items-center px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface border border-outline-variant type-label-md"
+                                            >
+                                                {tag}
+                                            </span>
+                                        ))}
+                                </div>
+                            </div>
+
+                            <footer className="flex items-center justify-between gap-4 pt-4 border-t border-outline-variant">
+                                <Link
+                                    href={`/projects/${project.slug}`}
+                                    className="type-label-lg text-primary hover:underline inline-flex items-center gap-1.5"
+                                >
+                                    <span>View case study</span>
+                                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                                </Link>
+                                {project.url && (
+                                    <a
+                                        href={project.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`Open ${project.title} live site`}
+                                        className="inline-flex items-center gap-1 text-on-surface-variant hover:text-on-surface type-label-lg transition-colors duration-120"
+                                    >
+                                        <span>Live</span>
+                                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                                    </a>
+                                )}
+                            </footer>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            {/* Core Toolkit */}
+            <section className="max-w-7xl mx-auto px-4 md:px-12 py-14 md:py-20 border-t border-outline-variant">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div className="lg:col-span-4 flex flex-col gap-3">
+                        <span className="type-label-md text-primary">CORE TOOLKIT</span>
+                        <h2 className="type-headline-lg text-on-surface text-balance">
+                            Technologies I use to ship products
+                        </h2>
+                        <p className="type-body-md text-on-surface-variant text-pretty">
+                            I choose tools based on the product, the team, and the problem to solve&mdash;not just the
+                            trend.
+                        </p>
+                    </div>
+
+                    <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                        {TOOLKIT_GROUPS.map((group) => (
+                            <div
+                                key={group.title}
+                                className="bg-surface-container-low border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-5 h-full"
+                            >
+                                <div className="flex flex-col gap-2">
+                                    <h3 className="type-title-lg text-on-surface">{group.title}</h3>
+                                    <p className="type-body-md text-on-surface-variant text-pretty">
+                                        {group.description}
+                                    </p>
+                                </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                    {group.items.map((item) => (
+                                        <span
+                                            key={item}
+                                            className="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant type-label-md text-on-surface"
+                                        >
+                                            {item}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* About & Teaching Split */}
+            <section
+                id="about"
+                className="max-w-7xl mx-auto px-4 md:px-12 py-14 md:py-20 border-t border-outline-variant"
+            >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div className="lg:col-span-5">
+                        <div className="relative h-80 md:h-96 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
+                            <Image
+                                src="/images/mfon.webp"
+                                alt="Portrait of Mfon Francis, Web and Mobile Developer"
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 40vw"
+                                className="object-cover"
+                                placeholder={blurMap.mfon ? "blur" : "empty"}
+                                blurDataURL={blurMap.mfon}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="lg:col-span-7 flex flex-col items-start gap-4">
+                        <span className="type-label-md text-primary">ABOUT ME</span>
+                        <h2 className="type-display-md text-on-surface text-balance">
+                            Clarity in code, patience in teaching.
+                        </h2>
+                        <p className="type-body-lg text-on-surface-variant text-pretty max-w-prose">
+                            I&rsquo;m a passionate developer with a knack for teaching. I&rsquo;ve helped students at
+                            Brain Island International School master the basics of coding, and I bring that same clarity
+                            and patience to my engineering work.
+                        </p>
+                        <p className="type-body-md text-on-surface-variant text-pretty max-w-prose">
+                            Whether I&rsquo;m building a complex web application or a cross-platform mobile solution, I
+                            focus on creating intuitive, user-friendly experiences that hold up in production.
+                        </p>
+                        <div className="pt-2">
+                            <Link
+                                href="/about"
+                                className="inline-flex items-center gap-1.5 type-label-lg text-primary hover:underline"
+                            >
+                                <span>Learn more about my background</span>
+                                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Contact CTA */}
+            <section id="contact" className="max-w-7xl mx-auto px-4 md:px-12 pb-16 md:pb-20">
+                <div className="editorial-card p-8 md:p-16 flex flex-col md:flex-row md:items-center justify-between gap-8">
+                    <div className="flex flex-col gap-2 max-w-xl">
+                        <span className="type-label-md text-secondary">START A CONVERSATION</span>
+                        <h2 className="type-headline-lg text-on-surface text-balance">
+                            Have a project or role in mind?
+                        </h2>
+                        <p className="type-body-md text-on-surface-variant text-pretty">
+                            I&rsquo;m currently available for freelance work and full-time opportunities. Let&rsquo;s
+                            build something reliable together.
+                        </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                        <a
+                            href={`mailto:${SITE_CONFIG.email}`}
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container dark:hover:text-white transition-colors duration-120 ease-out type-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                        >
+                            <Mail className="w-4 h-4" aria-hidden="true" />
+                            <span>{SITE_CONFIG.email}</span>
+                        </a>
+                        <Link
+                            href="/contact"
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-120 ease-out type-label-lg"
+                        >
+                            <span>Send an inquiry</span>
+                        </Link>
+                    </div>
                 </div>
             </section>
         </main>

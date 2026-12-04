@@ -1,40 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/Card";
-import { Home, ArrowLeft } from "lucide-react";
+import { ArrowLeft, Home } from "lucide-react";
 
 export default function NotFound() {
     return (
-        <div className="min-h-screen flex items-center justify-center p-4">
-            <Card className="max-w-md w-full text-center">
-                <CardHeader>
-                    <div className="text-6xl font-bold text-primary mb-4">404</div>
-                    <CardTitle>Page Not Found</CardTitle>
-                    <CardDescription>
-                        The page you're looking for doesn't exist or has been moved.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-gray-dark dark:text-gray-light">
-                        Let's get you back on track.
-                    </p>
-                </CardContent>
-                <CardFooter className="flex gap-4 justify-center">
-                    <Link href="/">
-                        <Button variant="primary">
-                            <Home size={18} className="mr-2" />
-                            Go Home
-                        </Button>
+        <main className="flex-1 flex items-center justify-center px-4 py-20">
+            <div className="editorial-card max-w-md w-full p-8 text-center flex flex-col items-center gap-4">
+                <span className="type-label-md text-secondary">ERROR 404</span>
+                <h1 className="type-headline-lg text-on-surface">Page not found</h1>
+                <p className="type-body-md text-on-surface-variant text-pretty">
+                    The page you&rsquo;re looking for doesn&rsquo;t exist or has been moved.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <Link
+                        href="/"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container transition-colors type-label-lg"
+                    >
+                        <Home className="w-4 h-4" aria-hidden="true" />
+                        <span>Go home</span>
                     </Link>
-                    <Button variant="outline" onClick={() => window.history.back()}>
-                        <ArrowLeft size={18} className="mr-2" />
-                        Go Back
-                    </Button>
-                </CardFooter>
-            </Card>
-        </div>
+                    <button
+                        type="button"
+                        onClick={() => window.history.back()}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors type-label-lg cursor-pointer"
+                    >
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                        <span>Go back</span>
+                    </button>
+                </div>
+            </div>
+        </main>
     );
 }
-

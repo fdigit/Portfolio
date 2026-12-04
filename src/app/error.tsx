@@ -1,7 +1,5 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
-import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/Card";
 import { AlertCircle } from "lucide-react";
 
 export default function Error({
@@ -14,29 +12,23 @@ export default function Error({
     void _error;
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-4">
-            <Card className="max-w-md w-full">
-                <CardHeader>
-                    <div className="flex items-center gap-2">
-                        <AlertCircle className="w-5 h-5 text-red-500" />
-                        <CardTitle>Something went wrong</CardTitle>
-                    </div>
-                    <CardDescription>
-                        An unexpected error occurred. Please try again.
-                    </CardDescription>
-                </CardHeader>
-                <CardFooter>
-                    <Button onClick={reset} variant="primary">
-                        Try again
-                    </Button>
-                </CardFooter>
-            </Card>
-        </div>
+        <main className="flex-1 flex items-center justify-center px-4 py-20">
+            <div className="editorial-card max-w-md w-full p-8 flex flex-col items-start gap-4">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-error-container text-on-error-container">
+                    <AlertCircle className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <h1 className="type-headline-md text-on-surface">Something went wrong</h1>
+                <p className="type-body-md text-on-surface-variant">
+                    An unexpected error occurred. Please try again.
+                </p>
+                <button
+                    type="button"
+                    onClick={reset}
+                    className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container transition-colors type-label-lg cursor-pointer"
+                >
+                    Try again
+                </button>
+            </div>
+        </main>
     );
 }
-
-
-
-
-
-

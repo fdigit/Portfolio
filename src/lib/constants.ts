@@ -4,13 +4,16 @@
 
 export const SITE_CONFIG = {
     name: "Mfon Francis",
-    title: "Mfon Francis | Web & Mobile Developer",
+    initials: "MF",
+    title: "Mfon Francis — Web & Mobile Developer",
     description: "Portfolio of Mfon Francis, a Web and Cross-Platform Mobile Developer specializing in modern web apps and mobile experiences.",
     url: process.env.NEXT_PUBLIC_SITE_URL || "https://mfonfrancis.com",
     author: "Mfon Francis",
     email: "f.mfonn@gmail.com",
     phone: "08035516613",
-    location: "Lagos, Nigeria",
+    location: "Port Harcourt · Remote",
+    city: "Port Harcourt, Nigeria",
+    responseTime: "Within 24 hours",
 } as const;
 
 export const SOCIAL_LINKS = {
@@ -27,5 +30,4 @@ export const NAV_LINKS = [
     { name: "Contact", href: "/contact" },
 ] as const;
 
-
-
+export const CORE_STACK = ["Next.js", "React", "TypeScript", "React Native"] as const;

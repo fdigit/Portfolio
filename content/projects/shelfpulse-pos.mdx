@@ -1,0 +1,35 @@
+---
+title: "ShelfPulse POS"
+description: "An offline-first Supermarket and Superstore Retail OS featuring sub-10ms IndexedDB barcode lookup across 20,000+ SKUs, browser-based 80mm thermal receipt printing, offline Manager PIN auditing, and automatic cloud sync."
+tags: ["Next.js", "TypeScript", "Tailwind CSS", "PWA", "E-commerce", "Retail OS"]
+category: "RETAIL OS · SAAS"
+deliverable: "Offline-First POS SaaS"
+region: "Nigeria"
+image: "/images/shelfpulse-pos.webp"
+url: "https://shelfpulse.com.ng/"
+role: "Lead Full-Stack Developer"
+year: "2026"
+featured: false
+order: 4
+---
+
+ShelfPulse POS is an offline-first Point of Sale and retail management platform built for supermarkets and superstores that cannot afford checkout downtime when internet connectivity drops.
+
+### The Challenge
+
+Supermarkets and high-volume retail stores frequently deal with unreliable internet connections, slow cloud-dependent barcode lookups that stall checkout queues, and inventory shrinkage from unauthorized cart voids or untracked returns.
+
+### Architecture & Solution
+
+ShelfPulse was architected around zero-latency local-first execution paired with background cloud synchronization:
+
+- **Sub-10ms Local Barcode Engine:** Uses IndexedDB on the checkout terminal to index and search 20,000+ SKUs locally in under 10 milliseconds with zero network dependency.
+- **100% Offline Shift & Sale Continuity:** Cashiers can complete sales, manage cart holds, handle returns, and track staff drawers completely offline while a background backup queue reconciles transactions, profits, and audit logs automatically once reconnected.
+- **Direct Browser Thermal Printing:** Integrates WebSerial ESC/POS printing to output 80mm and 58mm thermal receipts and end-of-day Z-Reports directly from the browser without heavy native driver setups.
+- **Anti-Theft Offline Security:** Protects cart voids and sensitive register actions behind a SHA-256 verified offline Manager PIN and immutable audit trail.
+
+### Key Features
+
+- **30-Second Store Setup:** Fast onboarding for new terminals, branches, suppliers, and inventory catalogs.
+- **Multi-Branch & Supplier Control:** Unified owner dashboard covering inventory levels, suppliers, branches, and real-time profitability.
+- **Localized & Global Billing:** Ready for both Paystack (₦) and Stripe ($) subscription billing.

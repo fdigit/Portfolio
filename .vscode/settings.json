@@ -1,5 +1,6 @@
 {
     "css.customData": [
-        "./css-data.json"
-    ]
+        ".vscode/css-data.json"
+    ],
+    "css.lint.unknownAtRules": "ignore"
 }

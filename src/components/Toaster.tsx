@@ -10,18 +10,12 @@ export function Toaster() {
             closeButton
             toastOptions={{
                 style: {
-                    background: "var(--bg-white)",
-                    color: "var(--text-dark)",
-                    border: "1px solid var(--gray-medium)",
+                    background: "var(--color-surface-container-lowest)",
+                    color: "var(--color-on-surface)",
+                    border: "1px solid var(--color-outline-variant)",
+                    borderRadius: "12px",
                 },
-                className: "dark:bg-dark-card dark:text-text-light dark:border-dark-border",
             }}
         />
     );
 }
-
-
-
-
-
-
