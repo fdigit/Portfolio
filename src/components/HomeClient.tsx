@@ -7,6 +7,7 @@ import { Project } from "@/types";
 import { CORE_STACK, SITE_CONFIG } from "@/lib/constants";
 import { getProjectCategoryLabel, getProjectTechTags } from "@/lib/project-helpers";
 import Reveal from "@/components/Reveal";
+import ConstellationCanvas from "@/components/ConstellationCanvas";
 import blurData from "@/lib/blurData.json";
 
 interface HomeClientProps {
@@ -41,9 +42,11 @@ export default function HomeClient({ featuredProjects, totalProjects }: HomeClie
 
     return (
         <main id="top" className="flex-1">
-            {/* Oversized Type Hero */}
-            <section className="max-w-7xl mx-auto px-4 md:px-12 pt-10 md:pt-20 pb-10 md:pb-14">
-                <div className="flex flex-col items-start gap-5 md:gap-6 max-w-4xl">
+            {/* Oversized Type Hero (Full-bleed Interactive Constellation Background) */}
+            <section className="relative w-full overflow-hidden">
+                <ConstellationCanvas />
+                <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-12 pt-10 md:pt-20 pb-10 md:pb-14">
+                    <div className="flex flex-col items-start gap-5 md:gap-6 max-w-4xl">
                     {/* Availability Chip with Live Solid Pulse */}
                     <div
                         className="animate-editorial-rise inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant"
@@ -107,12 +110,13 @@ export default function HomeClient({ featuredProjects, totalProjects }: HomeClie
                         {CORE_STACK.map((tech) => (
                             <span
                                 key={tech}
-                                className="inline-flex items-center px-3.5 py-1 rounded-full bg-surface-container-low text-on-surface border border-outline-variant type-label-md hover:border-cta transition-colors duration-150"
+                                className="inline-flex items-center px-3.5 py-1 rounded-full bg-surface-container-low/95 text-on-surface border border-outline-variant type-label-md hover:border-cta transition-colors duration-150"
                             >
                                 {tech}
                             </span>
                         ))}
                     </div>
+                </div>
                 </div>
             </section>
 
